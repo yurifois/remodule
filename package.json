@@ -1,0 +1,25 @@
+{
+  "name": "remodule",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Remodule — tratamento de fotos de imóveis com IA: imagem limpa, repaginada e pincel para remover objetos.",
+  "scripts": {
+    "dev": "next dev -p 3400",
+    "build": "next build",
+    "start": "next start -p 3400"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.6.3",
+    "@google/genai": "3.12.0",
+    "@neondatabase/serverless": "1.2.2",
+    "@vercel/blob": "3.0.0",
+    "bcryptjs": "^3.0.2",
+    "jose": "^6.0.11",
+    "jszip": "^3.10.1",
+    "next": "16.5.3",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "sharp": "^0.34.3"
+  },
+  "engines": { "node": ">=20" }
+}
