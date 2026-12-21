@@ -27,8 +27,8 @@ O **primeiro cadastro vira o administrador**; os seguintes precisam de um códig
 2. Em **Storage**, crie um **Postgres (Neon)** e um **Blob** e conecte ao projeto (isso cria `DATABASE_URL` e `BLOB_READ_WRITE_TOKEN`).
 3. Em **Settings → Environment Variables**, adicione:
    - `GEMINI_API_KEY` — a chave do Google AI Studio;
-   - `AUTH_SECRET` — um texto aleatório de 32+ caracteres;
-   - `CRON_SECRET` — um texto aleatório (protege a limpeza diária).
+   - (opcional) `AUTH_SECRET` — se não existir, o app cria uma sozinho e guarda no banco;
+   - (opcional) `CRON_SECRET` — protege a chamada da limpeza diária.
 4. Faça o deploy, abra o site e crie a primeira conta (a do administrador).
 
 A limpeza de 7 dias roda todo dia às 06:00 UTC (`vercel.json`).
