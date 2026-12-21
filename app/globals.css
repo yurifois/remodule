@@ -33,7 +33,7 @@ h2 { font-size: 1.05rem; margin: 0 0 12px; }
 .pequeno { font-size: .8rem; }
 .linha { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 label.campo { display: flex; flex-direction: column; gap: 5px; font-size: .82rem; font-weight: 600; }
-input[type=text], input[type=email], input[type=password], input[type=number], select { padding: 9px 11px; border: 1px solid var(--line); border-radius: 2px; background: var(--surface); color: var(--text); min-width: 0; }
+input[type=text], input[type=email], input[type=password], input[type=number], input[type=date], select { padding: 9px 11px; border: 1px solid var(--line); border-radius: 2px; background: var(--surface); color: var(--text); min-width: 0; }
 input:focus, select:focus, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .chip { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 2px; background: var(--surface); cursor: pointer; font-size: .85rem; font-weight: 600; user-select: none; }
 .chip input { accent-color: var(--accent); margin: 0; }
@@ -130,7 +130,7 @@ h2 { font-weight: 560; letter-spacing: -.02em; }
 .pasta { overflow: hidden; }
 .pasta-capa { border-radius: 0; }
 .mini .tag { background: rgba(19,19,19,.78); color: var(--accent); border: 0; border-radius: 99px; font-family: var(--mono); font-weight: 500; letter-spacing: .12em; text-transform: uppercase; font-size: .62rem; padding: 3px 9px; }
-input[type=text], input[type=email], input[type=password], input[type=number], select { border-radius: 12px; background: #151516; border-color: var(--line2); }
+input[type=text], input[type=email], input[type=password], input[type=number], input[type=date], select { border-radius: 12px; background: #151516; border-color: var(--line2); }
 input::placeholder { color: var(--muted2); }
 select option { background: #1C1C1D; color: var(--text); }
 label.campo { font-family: var(--mono); font-weight: 500; font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
@@ -170,3 +170,7 @@ a { color: var(--accent); }
 label.campo > input, label.campo > select { font-family: var(--font); font-weight: 400; letter-spacing: normal; text-transform: none; font-size: .95rem; color: var(--text); }
 .pasta-capa { position: relative; overflow: hidden; }
 .pasta-capa img { position: absolute; inset: 0; }
+
+/* accounting: one header row per day */
+tr.dia-uso td { background: var(--accent-soft); border-bottom-color: transparent; padding-top: 10px; }
+input[type=date] { color-scheme: dark; }

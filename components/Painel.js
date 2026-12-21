@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Topo, expiraEm } from './Estudio';
 import Lote from './Lote';
+import Uso, { ymd } from './Uso';
 
 const brl = (usd, c) => `R$ ${(usd * c).toFixed(2).replace('.', ',')}`;
 const data = (d) => d ? new Date(d).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) : '—';
@@ -16,6 +17,8 @@ export default function Painel({ usuario }) {
   const [nota, setNota] = useState('');
   const [precos, setPrecos] = useState(null);
   const [aba, setAba] = useState('resumo');
+  const [usoDe, setUsoDe] = useState(undefined);
+  const verUso = (id) => { setUsoDe(id || ''); setAba('uso'); };
   const carregar = useCallback(async () => {
     try {
       const [a, b, c] = await Promise.all([fetch('/api/admin/resumo'), fetch('/api/modelos'), fetch('/api/lotes?todos=1')]);
@@ -29,7 +32,7 @@ export default function Painel({ usuario }) {
   const modelos = async (corpo) => { const x = await fetch('/api/modelos', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) }); const j = await x.json(); if (x.ok) setMod(j); else setErro(j.erro); };
   if (!r) return <><Topo usuario={{ ...usuario, papel: 'admin' }} admin /><main className="wrap"><p className="muted">{erro || 'Carregando…'}</p></main></>;
   const c = r.cotacao.valor;
-  const hoje = r.dias.find(d => d.dia === new Date().toISOString().slice(0, 10)) || { ok: 0, erro: 0, custo: 0 };
+  const hoje = r.dias.find(d => d.dia === ymd(new Date())) || { ok: 0, erro: 0, custo: 0 };
   const mes = r.usuarios.reduce((a, u) => a + u.custo_mes, 0), total = r.usuarios.reduce((a, u) => a + u.custo_total, 0);
   const totOk = r.usuarios.reduce((a, u) => a + u.total_ok, 0), totErro = r.usuarios.reduce((a, u) => a + u.total_erro, 0);
   const naoLidos = r.avisos.filter(a => !a.lido).length;
@@ -43,8 +46,8 @@ export default function Painel({ usuario }) {
         <p className="sub">Tudo o que acontece no Remodule: quem usa, quantas imagens, o custo real de cada uma (tokens informados pelo Google × preço) e o que falhou. Dólar a R$ {c.toFixed(2).replace('.', ',')} ({r.cotacao.fonte}).</p>
         {erro && <div className="erro">{erro}</div>}
         {naoLidos > 0 && <div className="aviso linha" style={{ marginBottom: 12 }}>{naoLidos} aviso{naoLidos > 1 ? 's' : ''} novo{naoLidos > 1 ? 's' : ''} (modelos, falhas). <button className="btn peq" onClick={() => setAba('modelos')}>Ver</button></div>}
-        <div className="abas" style={{ maxWidth: 640, marginBottom: 16 }}>
-          {[['resumo', 'Resumo'], ['imoveis', `Imóveis (${lotes.length})`], ['modelos', `Modelos${naoLidos ? ` (${naoLidos})` : ''}`], ['pessoas', 'Pessoas e convites']].map(([k, n]) => <button key={k} className={aba === k ? 'on' : ''} onClick={() => setAba(k)}>{n}</button>)}
+        <div className="abas" style={{ maxWidth: 820, marginBottom: 16 }}>
+          {[['resumo', 'Resumo'], ['uso', 'Uso e contabilidade'], ['imoveis', `Imóveis (${lotes.length})`], ['modelos', `Modelos${naoLidos ? ` (${naoLidos})` : ''}`], ['pessoas', 'Pessoas e convites']].map(([k, n]) => <button key={k} className={aba === k ? 'on' : ''} onClick={() => setAba(k)}>{n}</button>)}
         </div>
 
         {aba === 'resumo' && <>
@@ -56,8 +59,8 @@ export default function Painel({ usuario }) {
             <div className="num"><b style={{ color: totErro ? 'var(--bad)' : undefined }}>{totErro}</b><span>falhas no total</span></div>
           </div>
           <div className="secao card"><h2>Por pessoa</h2><div className="tabela"><table>
-            <thead><tr><th>Pessoa</th><th>Hoje</th><th>Imagens</th><th>Falhas</th><th>Mês</th><th>Total</th><th>Último uso</th></tr></thead>
-            <tbody>{r.usuarios.map(u => <tr key={u.id}><td><b>{u.nome}</b>{u.papel === 'admin' && <> <span className="selo">admin</span></>}<div className="muted pequeno">{u.email}</div></td><td>{u.hoje}{u.papel !== 'admin' && ` / ${u.limite_dia}`}</td><td>{u.total_ok}</td><td>{u.total_erro}</td><td>{brl(u.custo_mes, c)}</td><td>{brl(u.custo_total, c)}</td><td>{data(u.ultima)}</td></tr>)}</tbody>
+            <thead><tr><th>Pessoa</th><th>Convite</th><th>Hoje</th><th>Imagens</th><th>Falhas</th><th>Mês</th><th>Total</th><th>Último uso</th><th></th></tr></thead>
+            <tbody>{r.usuarios.map(u => <tr key={u.id}><td><b>{u.nome}</b>{u.papel === 'admin' && <> <span className="selo">admin</span></>}<div className="muted pequeno">{u.email}</div></td><td className="codigo">{u.convite || '—'}</td><td>{u.hoje}{u.papel !== 'admin' && ` / ${u.limite_dia}`}</td><td>{u.total_ok}</td><td>{u.total_erro}</td><td>{brl(u.custo_mes, c)}</td><td>{brl(u.custo_total, c)}</td><td>{data(u.ultima)}</td><td><button className="btn peq" onClick={() => verUso(u.id)}>Ver dias e horários</button></td></tr>)}</tbody>
           </table></div></div>
           <div className="secao card"><h2>Por modelo</h2><div className="tabela"><table>
             <thead><tr><th>Modelo</th><th>Ok</th><th>Falhas</th><th>Tempo médio</th><th>Custo médio/imagem</th><th>Total</th></tr></thead>
@@ -79,6 +82,8 @@ export default function Painel({ usuario }) {
             </div>}
           </div>
         </>}
+
+        {aba === 'uso' && <Uso usuarios={r.usuarios} inicial={usoDe} />}
 
         {aba === 'imoveis' && <>
           <p className="muted">Todos os imóveis de todas as pessoas, com as fotos e os resultados — para acompanhar se está saindo tudo certo.</p>
@@ -123,9 +128,9 @@ export default function Painel({ usuario }) {
             </div>
             {novoConvite && <div className="aviso" style={{ marginTop: 10 }}>Código <span className="codigo">{novoConvite}</span> · link: <a href={link(novoConvite)}>{link(novoConvite)}</a> <button className="btn peq" onClick={() => navigator.clipboard.writeText(link(novoConvite))}>Copiar link</button></div>}
             <div className="tabela secao"><table>
-              <thead><tr><th>Código</th><th>Para</th><th>Criado</th><th>Usado por</th><th></th></tr></thead>
-              <tbody>{r.convites.map(v => <tr key={v.codigo}><td className="codigo">{v.codigo}</td><td>{v.nota || '—'}</td><td>{data(v.criado_em)}</td><td>{v.usado_nome ? `${v.usado_nome} (${data(v.usado_em)})` : <span className="muted">livre</span>}</td>
-                <td>{!v.usado_por && <><button className="btn peq" onClick={() => navigator.clipboard.writeText(link(v.codigo))}>Copiar link</button> <button className="btn peq perigo" onClick={async () => { await acao({ acao: 'apagarConvite', codigo: v.codigo }); carregar(); }}>Apagar</button></>}</td></tr>)}</tbody>
+              <thead><tr><th>Código</th><th>Para</th><th>Criado</th><th>Usado por</th><th>Imagens</th><th>Gasto</th><th>Último uso</th><th></th></tr></thead>
+              <tbody>{r.convites.map(v => <tr key={v.codigo}><td className="codigo">{v.codigo}</td><td>{v.nota || '—'}</td><td>{data(v.criado_em)}</td><td>{v.usado_nome ? `${v.usado_nome} (${data(v.usado_em)})` : <span className="muted">livre</span>}</td><td>{v.usado_por ? v.imagens : '—'}</td><td>{v.usado_por ? brl(v.custo, c) : '—'}</td><td>{v.usado_por ? data(v.ultima) : '—'}</td>
+                <td>{v.usado_por ? <button className="btn peq" onClick={() => verUso(v.usado_por)}>Ver dias e horários</button> : <><button className="btn peq" onClick={() => navigator.clipboard.writeText(link(v.codigo))}>Copiar link</button> <button className="btn peq perigo" onClick={async () => { await acao({ acao: 'apagarConvite', codigo: v.codigo }); carregar(); }}>Apagar</button></>}</td></tr>)}</tbody>
             </table></div>
           </div>
           <div className="secao card"><h2>Pessoas</h2><div className="tabela"><table>
