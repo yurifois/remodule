@@ -170,7 +170,7 @@ export default function Estudio({ usuario }) {
                 const dias = expiraEm(l.criado_em), c = capa(l);
                 return (
                   <button key={l.id} className="pasta" onClick={() => abrir(l.id)}>
-                    <div className="pasta-capa">{c ? <img src={c} alt="" /> : <span>📁</span>}</div>
+                    <div className="pasta-capa">{c ? <img src={c} alt="" /> : <span className="muted pequeno">sem fotos ainda</span>}</div>
                     <div className="pasta-txt">
                       <strong>{l.nome}</strong>
                       <span className="muted pequeno">{l.fotos.length} foto{l.fotos.length === 1 ? '' : 's'} · {ok} resultado{ok === 1 ? '' : 's'}{fila ? ` · ${fila} na fila` : ''}</span>
@@ -187,7 +187,7 @@ export default function Estudio({ usuario }) {
 
         {imovel && <>
           <div className="linha" style={{ marginTop: 18 }}>
-            <button className="btn peq" onClick={() => abrir(null)}>← Meus imóveis</button>
+            <button className="btn peq" onClick={() => abrir(null)}>Voltar aos imóveis</button>
             <span className={`selo${expiraEm(imovel.criado_em) <= 1 ? ' bad' : ''}`}>{expiraEm(imovel.criado_em) === 0 ? 'expira hoje' : `expira em ${expiraEm(imovel.criado_em)} dias`}</span>
           </div>
           <h1>{imovel.nome}</h1>

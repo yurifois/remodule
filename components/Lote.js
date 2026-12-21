@@ -43,7 +43,7 @@ export default function Lote({ lote, cotacao, pendentes, enfileirar, pincel, exc
           </div>
         </div>
         <div className="linha">
-          <button className="btn peq" onClick={zip} disabled={!prontos.length || zipando}>{zipando ? 'Montando .zip…' : `⤓ Baixar tudo (${prontos.length})`}</button>
+          <button className="btn peq" onClick={zip} disabled={!prontos.length || zipando}>{zipando ? 'Montando .zip…' : `Baixar tudo (${prontos.length})`}</button>
           <button className="btn peq perigo" onClick={() => confirm('Excluir este imóvel, as fotos e os resultados dele?') && excluir(lote.id)}>Excluir</button>
         </div>
       </div>
@@ -67,7 +67,7 @@ export default function Lote({ lote, cotacao, pendentes, enfileirar, pincel, exc
               {!f.apagada && <div className="acoes">
                 <button className="btn peq" onClick={() => enfileirar([{ loteId: lote.id, fotoId: f.id, modo: 'limpa', formato: lote.formato }])}>+ Limpa</button>
                 <button className="btn peq" onClick={() => enfileirar([{ loteId: lote.id, fotoId: f.id, modo: 'repaginada', formato: lote.formato }])}>+ Repaginada</button>
-                <button className="btn peq" onClick={() => setPin({ foto: f, base: null })}>🖌 Pincel</button>
+                <button className="btn peq" onClick={() => setPin({ foto: f, base: null })}>Pincel</button>
               </div>}
             </div>
             <div className="res">
@@ -80,9 +80,9 @@ export default function Lote({ lote, cotacao, pendentes, enfileirar, pincel, exc
                   </div>
                   <div className="meta">{g.modelo || '—'} · {g.segundos || 0}s · {reais(g.custo_usd || 0, cotacao)} · {(g.tokens_entrada || 0) + (g.tokens_imagem || 0) + (g.tokens_texto || 0)} tokens</div>
                   <div className="acoes">
-                    {g.status === 'ok' && g.url_resultado && <button className="btn peq" onClick={() => baixar(g.url_resultado, `${f.nome_arquivo}-${g.modo}.jpg`)}>⤓ Baixar</button>}
-                    {g.modo !== 'pincel' && !f.apagada && <button className="btn peq" onClick={() => enfileirar([{ loteId: lote.id, fotoId: f.id, modo: g.modo, formato: g.formato }])}>↻ Refazer</button>}
-                    {g.status === 'ok' && g.url_resultado && <button className="btn peq" onClick={() => setPin({ foto: f, base: g })}>🖌 Pincel</button>}
+                    {g.status === 'ok' && g.url_resultado && <button className="btn peq" onClick={() => baixar(g.url_resultado, `${f.nome_arquivo}-${g.modo}.jpg`)}>Baixar</button>}
+                    {g.modo !== 'pincel' && !f.apagada && <button className="btn peq" onClick={() => enfileirar([{ loteId: lote.id, fotoId: f.id, modo: g.modo, formato: g.formato }])}>Refazer</button>}
+                    {g.status === 'ok' && g.url_resultado && <button className="btn peq" onClick={() => setPin({ foto: f, base: g })}>Pincel</button>}
                   </div>
                 </div>
               ))}

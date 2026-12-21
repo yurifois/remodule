@@ -42,9 +42,9 @@ export default function Painel({ usuario }) {
         <h1>Painel do administrador</h1>
         <p className="sub">Tudo o que acontece no Remodule: quem usa, quantas imagens, o custo real de cada uma (tokens informados pelo Google × preço) e o que falhou. Dólar a R$ {c.toFixed(2).replace('.', ',')} ({r.cotacao.fonte}).</p>
         {erro && <div className="erro">{erro}</div>}
-        {naoLidos > 0 && <div className="aviso linha" style={{ marginBottom: 12 }}>⚠ {naoLidos} aviso{naoLidos > 1 ? 's' : ''} novo{naoLidos > 1 ? 's' : ''} (modelos, falhas). <button className="btn peq" onClick={() => setAba('modelos')}>Ver</button></div>}
+        {naoLidos > 0 && <div className="aviso linha" style={{ marginBottom: 12 }}>{naoLidos} aviso{naoLidos > 1 ? 's' : ''} novo{naoLidos > 1 ? 's' : ''} (modelos, falhas). <button className="btn peq" onClick={() => setAba('modelos')}>Ver</button></div>}
         <div className="abas" style={{ maxWidth: 640, marginBottom: 16 }}>
-          {[['resumo', 'Resumo'], ['imoveis', `Imóveis (${lotes.length})`], ['modelos', `Modelos${naoLidos ? ' ⚠' : ''}`], ['pessoas', 'Pessoas e convites']].map(([k, n]) => <button key={k} className={aba === k ? 'on' : ''} onClick={() => setAba(k)}>{n}</button>)}
+          {[['resumo', 'Resumo'], ['imoveis', `Imóveis (${lotes.length})`], ['modelos', `Modelos${naoLidos ? ` (${naoLidos})` : ''}`], ['pessoas', 'Pessoas e convites']].map(([k, n]) => <button key={k} className={aba === k ? 'on' : ''} onClick={() => setAba(k)}>{n}</button>)}
         </div>
 
         {aba === 'resumo' && <>
@@ -99,7 +99,7 @@ export default function Painel({ usuario }) {
                   <option value="">Automático — sempre o mais novo</option>
                   {mod.lista.map(m => <option key={m.id} value={m.id}>{m.nome} ({m.id})</option>)}
                 </select></label>
-                <button className="btn" style={{ alignSelf: 'flex-end' }} onClick={() => modelos({ atualizar: true })}>↻ Atualizar a lista agora</button>
+                <button className="btn" style={{ alignSelf: 'flex-end' }} onClick={() => modelos({ atualizar: true })}>Atualizar a lista agora</button>
                 {Object.keys(mod.falhos || {}).length > 0 && <button className="btn" style={{ alignSelf: 'flex-end' }} onClick={() => modelos({ limparFalhas: true })}>Liberar modelos marcados como falhos</button>}
               </div>
               <div className="tabela"><table>

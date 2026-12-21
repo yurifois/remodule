@@ -27,6 +27,7 @@ export default function Entrar() {
     <main className="entrar">
       <form className="card" onSubmit={enviar}>
         <div className="marca" style={{ fontSize: '1.6rem' }}>Re<span>module</span></div>
+        <div className="assinatura">uma solução Mind Sculptor</div>
         <p className="muted" style={{ margin: 0 }}>Tratamento de fotos de imóveis: imagem limpa, repaginada e remoção de objetos.</p>
         {!primeiro && (
           <div className="abas" role="tablist">

@@ -34,7 +34,7 @@ export function Comparar({ antes, depois, titulo, mesmaProporcao, fechar }) {
       <div className="caixa">
         <div className="linha"><strong>{titulo}</strong><span className="espaco" />
           {!mesmaProporcao && <button className="btn peq" onClick={() => setVerAntes(v => !v)}>{verAntes ? 'Ver o resultado' : 'Ver a original'}</button>}
-          <button className="btn peq" onClick={fechar}>Fechar ✕</button></div>
+          <button className="btn peq" onClick={fechar}>Fechar</button></div>
         {mesmaProporcao ? (
           <div className="comparar" ref={caixa} onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); mover(e.clientX); }} onPointerMove={(e) => { if (e.buttons) mover(e.clientX); }}>
             <img src={antes} alt="Antes" draggable={false} />
@@ -86,7 +86,7 @@ export function Pincel({ src, titulo, aplicar, fechar }) {
   return (
     <Modal fechar={() => !enviando && fechar()}>
       <div className="caixa">
-        <div className="linha"><strong>{titulo}</strong><span className="espaco" /><button className="btn peq" onClick={fechar} disabled={enviando}>Fechar ✕</button></div>
+        <div className="linha"><strong>{titulo}</strong><span className="espaco" /><button className="btn peq" onClick={fechar} disabled={enviando}>Fechar</button></div>
         <p className="muted pequeno" style={{ margin: 0 }}>Pinte por cima do que deve sair (móvel, objeto, marca d'água). Só a área pintada muda; o resto da foto fica idêntico.</p>
         <div className="pincel-area">
           <img ref={img} src={src} alt="" onLoad={carregou} draggable={false} />
@@ -94,7 +94,7 @@ export function Pincel({ src, titulo, aplicar, fechar }) {
         </div>
         <div className="linha">
           <label className="linha pequeno">Tamanho do pincel <input type="range" min="1" max="12" step="0.5" value={tam} onChange={(e) => setTam(+e.target.value)} /></label>
-          <button className="btn peq" onClick={() => setTracos(t => t.slice(0, -1))} disabled={!tracos.length || enviando}>↶ Desfazer traço</button>
+          <button className="btn peq" onClick={() => setTracos(t => t.slice(0, -1))} disabled={!tracos.length || enviando}>Desfazer traço</button>
           <button className="btn peq" onClick={() => setTracos([])} disabled={!tracos.length || enviando}>Limpar</button>
           <span className="espaco" />
           <button className="btn prim" onClick={enviar} disabled={enviando}>{enviando ? 'Removendo… (~30 s)' : 'Remover o que pintei'}</button>
